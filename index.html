@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>左侧肩胛胳膊麻胀痛 · 线下私教课方案</title>
+<style>
+:root {
+  --primary: #00695c;
+  --primary-light: #26a69a;
+  --primary-lighter: #b2dfdb;
+  --primary-bg: #e0f2f1;
+  --danger: #c62828;
+  --danger-light: #ffcdd2;
+  --info: #1565c0;
+  --info-light: #bbdefb;
+  --accent: #ff8f00;
+  --accent-light: #ffe0b2;
+  --text: #263238;
+  --text-secondary: #455a64;
+  --text-muted: #78909c;
+  --bg: #eceff1;
+  --card: #ffffff;
+  --border: #cfd8dc;
+  --shadow: 0 2px 8px rgba(0,0,0,0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.7;
+}
+.container { max-width: 820px; margin: 0 auto; padding: 16px 16px 60px; }
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff; padding: 24px 20px; border-radius: var(--radius);
+  margin-bottom: 20px; box-shadow: var(--shadow);
+}
+.header h1 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.header .subtitle { font-size: 13px; opacity: 0.9; }
+.header .meta { font-size: 12px; opacity: 0.8; margin-top: 6px; }
+
+/* Diagnostic Card */
+.diag-card {
+  background: #fffde7; border: 1px solid #fff9c4; border-radius: var(--radius);
+  padding: 16px; margin-bottom: 20px; border-left: 4px solid var(--accent);
+}
+.diag-card h2 { font-size: 16px; color: #e65100; margin-bottom: 10px; }
+.diag-card .diag-item { font-size: 13px; color: #5d4037; margin-bottom: 6px; }
+.diag-card .diag-item strong { color: #bf360c; }
+.diag-card .diag-analysis {
+  background: #fff3e0; border-radius: var(--radius-sm); padding: 10px 14px;
+  margin-top: 10px; font-size: 13px; color: #e65100; line-height: 1.8;
+}
+.diag-card .diag-analysis strong { color: #bf360c; }
+
+/* Module */
+.module {
+  background: var(--card); border-radius: var(--radius); margin-bottom: 16px;
+  box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border);
+}
+.module-header {
+  padding: 14px 16px; cursor: pointer; display: flex; align-items: center; gap: 10px;
+  transition: background 0.3s;
+}
+.module-header:hover { background: var(--primary-bg); }
+.module-icon {
+  width: 36px; height: 36px; border-radius: 10px; display: flex;
+  align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+}
+.module-icon.assess { background: var(--info-light); }
+.module-icon.release { background: var(--danger-light); }
+.module-icon.exercise { background: #c8e6c9; }
+.module-title { flex: 1; }
+.module-title h2 { font-size: 16px; font-weight: 700; color: var(--text); }
+.module-title .module-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.module-arrow { font-size: 14px; color: var(--text-muted); transition: transform 0.3s; }
+.module-arrow.open { transform: rotate(180deg); }
+.module-body { display: none; padding: 0 16px 16px; }
+.module-body.open { display: block; }
+
+/* Action Card */
+.action-card {
+  background: #fafafa; border: 1px solid #eee; border-radius: var(--radius-sm);
+  padding: 14px; margin-bottom: 12px;
+}
+.action-card.highlight { border-left: 3px solid var(--primary); }
+.action-card.test-card { border-left: 3px solid var(--info); }
+.action-card.release-card { border-left: 3px solid var(--danger); }
+.action-card.exercise-card { border-left: 3px solid #4caf50; }
+
+.action-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.action-tag {
+  font-size: 10px; padding: 2px 8px; border-radius: 6px; font-weight: 600;
+}
+.action-tag.time { background: var(--accent-light); color: #e65100; }
+.action-tag.diff { background: var(--primary-bg); color: var(--primary); }
+.action-purpose {
+  font-size: 13px; color: var(--info); background: var(--info-light);
+  padding: 8px 12px; border-radius: var(--radius-sm); margin-bottom: 8px;
+  border-left: 3px solid var(--info);
+}
+.action-focus {
+  font-size: 13px; color: var(--danger); background: #fce4ec;
+  padding: 8px 12px; border-radius: var(--radius-sm); margin-bottom: 8px;
+  border-left: 3px solid var(--danger);
+}
+.action-prep {
+  font-size: 13px; color: #e65100; background: #fff8e1;
+  padding: 8px 12px; border-radius: var(--radius-sm); margin-bottom: 8px;
+  border-left: 3px solid var(--accent);
+}
+.action-section-title { font-size: 13px; font-weight: 700; color: var(--text-secondary); margin: 10px 0 6px; }
+.action-steps { list-style: none; counter-reset: step; }
+.action-steps li {
+  counter-increment: step; padding: 6px 0 6px 32px; position: relative;
+  font-size: 13px; line-height: 1.7; color: var(--text-secondary);
+}
+.action-steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 6px;
+  width: 22px; height: 22px; background: var(--primary); color: #fff;
+  border-radius: 50%; font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.action-positive {
+  font-size: 13px; color: #b71c1c; background: #ffebee;
+  padding: 8px 12px; border-radius: var(--radius-sm); margin-top: 8px;
+  border-left: 3px solid var(--danger);
+}
+.action-positive strong { color: #b71c1c; }
+.action-tips {
+  font-size: 12px; color: #827717; background: #fffde7;
+  padding: 8px 12px; border-radius: var(--radius-sm); margin-top: 8px;
+  border-left: 3px solid var(--accent); line-height: 1.7;
+}
+
+/* Record Fields */
+.record-section {
+  background: #e3f2fd; border-radius: var(--radius-sm); padding: 12px;
+  margin-top: 10px; border: 1px dashed var(--info);
+}
+.record-section .record-title { font-size: 13px; font-weight: 700; color: var(--info); margin-bottom: 8px; }
+.record-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.record-label { font-size: 13px; color: var(--text-secondary); min-width: 100px; }
+.record-input {
+  flex: 1; min-width: 120px; border: 1px solid var(--border); border-radius: 6px;
+  padding: 6px 10px; font-size: 13px; font-family: inherit; outline: none;
+  background: #fff;
+}
+.record-input:focus { border-color: var(--primary); }
+.record-textarea {
+  width: 100%; border: 1px solid var(--border); border-radius: 6px;
+  padding: 8px 10px; font-size: 13px; font-family: inherit; outline: none;
+  background: #fff; min-height: 50px; resize: vertical;
+}
+.record-textarea:focus { border-color: var(--primary); }
+.record-checkbox-group { display: flex; gap: 12px; flex-wrap: wrap; }
+.record-checkbox-group label { font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.record-scale { display: flex; gap: 4px; align-items: center; }
+.record-scale button {
+  width: 32px; height: 28px; border: 1px solid var(--border); border-radius: 6px;
+  background: #fff; cursor: pointer; font-size: 12px; font-weight: 600;
+  color: var(--text-secondary); transition: all 0.2s;
+}
+.record-scale button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.record-scale button:hover { background: var(--primary-light); color: #fff; }
+
+/* Save Bar */
+.save-bar {
+  position: sticky; bottom: 0; left: 0; right: 0;
+  background: var(--card); border-top: 1px solid var(--border);
+  padding: 12px 16px; display: flex; gap: 10px; justify-content: center;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.08); z-index: 50;
+}
+.save-btn {
+  padding: 10px 24px; border: none; border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+}
+.save-btn.primary { background: var(--primary); color: #fff; }
+.save-btn.primary:hover { background: #004d40; }
+.save-btn.secondary { background: var(--primary-bg); color: var(--primary); }
+.save-btn.secondary:hover { background: var(--primary-lighter); }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,0.8); color: #fff; padding: 10px 24px; border-radius: 20px;
+  font-size: 14px; z-index: 400; opacity: 0; transition: opacity 0.3s; pointer-events: none;
+}
+.toast.show { opacity: 1; }
+
+/* Summary Card */
+.summary-card {
+  background: linear-gradient(135deg, var(--primary-bg), #fff); border-radius: var(--radius);
+  padding: 16px; margin-bottom: 16px; border: 1px solid var(--border);
+}
+.summary-card h2 { font-size: 16px; color: var(--primary); margin-bottom: 10px; }
+.summary-card .summary-item { font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
+.summary-card .summary-item strong { color: var(--primary); }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- Header -->
+<div class="header">
+  <h1>左侧肩胛·胳膊麻胀痛 · 线下私教课方案</h1>
+  <div class="subtitle">客户家中线下康复 | 评估 + 松解 + 锻炼</div>
+  <div class="meta">日期：<span id="todayDate"></span> | 患侧：左侧</div>
+</div>
+
+<!-- Diagnostic Analysis -->
+<div class="diag-card">
+  <h2>&#129504; 客户症状分析与初步判断</h2>
+  <div class="diag-item"><strong>主诉：</strong>左侧肩胛、胳膊整体发麻、发胀、发痛，左侧胳膊无力</div>
+  <div class="diag-item"><strong>关键体征①：</strong>发麻发胀时，手抬过头顶<strong>不会减轻</strong></div>
+  <div class="diag-item"><strong>关键体征②：</strong>被动支撑（被子/另一只手托住），左手不主动发力时<strong>有缓解</strong></div>
+  <div class="diag-item"><strong>关键体征③：</strong>症状<strong>全天持续</strong></div>
+  <div class="diag-analysis">
+    <strong>初步分析：</strong><br>
+    • 抬手过头顶不减轻 → 排除单纯血管型胸廓出口综合征（血管型TOS抬手通常会加重或出现苍白发冷）；也更倾向于神经受压而非单纯血液循环问题<br>
+    • 被动支撑有缓解 → 说明<strong>肌肉主动发力时的张力</strong>是加重症状的核心因素。斜角肌、胸小肌等肩带肌群在发力时进一步挤压臂丛神经，放松时压迫减轻<br>
+    • 全天持续 → 慢性卡压/张力状态，非间歇性<br>
+    • <strong>高度怀疑：神经型胸廓出口综合征（臂丛神经下干受压）+ 肌肉张力型神经牵扯</strong>，需通过测试①-⑦排查具体卡压位置，并通过颈椎分离牵引试验区分压迫型vs张力型
+  </div>
+</div>
+
+<!-- Summary -->
+<div class="summary-card">
+  <h2>&#128203; 课程概览</h2>
+  <div class="summary-item"><strong>第一部分：评估</strong>（约15分钟）— 颈部活动度 + 7个神经卡压测试 + 左右胳膊肌力对比 + 症状诱发测试</div>
+  <div class="summary-item"><strong>第二部分：松解</strong>（约25分钟）— 11个部位：斜角肌→胸小肌→胸大肌→斜方肌→颈后肌群→手臂肌肉→后背→前锯肌→三角肌→膈肌→肩胛按摩</div>
+  <div class="summary-item"><strong>第三部分：锻炼</strong>（约20分钟）— 7个动作：正中神经滑动→侧向靠墙呼吸→推墙前锯肌→弹力带后拉→双手上举→俯卧Y字→呼吸+枕下肌群按摩</div>
+</div>
+
+<!-- ========== 模块一：评估 ========== -->
+<div class="module">
+  <div class="module-header" onclick="toggleModule(this)">
+    <div class="module-icon assess">&#128269;</div>
+    <div class="module-title">
+      <h2>第一部分：评估（约15分钟）</h2>
+      <div class="module-meta">颈部活动度 + 神经卡压测试 + 左右肌力对比 | 患侧=左侧</div>
+    </div>
+    <span class="module-arrow open">&#9660;</span>
+  </div>
+  <div class="module-body open">
+
+    <!-- 评估A：颈部活动度 -->
+    <div class="action-card highlight">
+      <div class="action-title">A. 颈椎活动度评估 <span class="action-tag time">约3分钟</span></div>
+      <div class="action-purpose"><strong>目的：</strong>评估颈椎各方向活动范围，对比左右差异，判断是否有活动受限导致神经卡压。</div>
+      
+      <div class="action-section-title">详细步骤：</div>
+      <ul class="action-steps">
+        <li><strong>颈椎旋转（左/右）：</strong>客户坐姿，身体保持不动，缓慢向左转头至最大幅度（记录度数），回正；再缓慢向右转至最大幅度（记录度数）。对比左右差异。</li>
+        <li><strong>颈椎侧屈（左/右）：</strong>坐姿，左耳朵向左肩靠近至最大幅度，回正；右耳朵向右肩靠近。对比两侧幅度。正常约45度。</li>
+        <li><strong>颈椎前屈/后伸：</strong>低头下巴尽量贴胸骨（记录度数），回正；缓慢仰头看天花板（记录度数）。正常前屈约50度，后伸约60度。</li>
+        <li><strong>胸椎旋转（左/右）：</strong>坐姿，双手交叉抱胸，骨盆固定不动，躯干向左/右旋转至最大幅度。对比左右。正常约35-40度。</li>
+      </ul>
+
+      <div class="action-tips"><strong>观察重点：</strong>转头/侧屈时是否诱发左臂麻胀加重？哪侧更受限？活动末端是否有僵硬感或弹响？</div>
+
+      <div class="record-section">
+        <div class="record-title">&#128221; 现场记录</div>
+        <div class="record-row">
+          <span class="record-label">左旋角度：</span>
+          <input class="record-input" type="text" placeholder="如45度" data-record="neck_rotate_left">
+          <span class="record-label">右旋角度：</span>
+          <input class="record-input" type="text" placeholder="如60度" data-record="neck_rotate_right">
+        </div>
+        <div class="record-row">
+          <span class="record-label">左侧屈：</span>
+          <input class="record-input" type="text" placeholder="如40度" data-record="neck_sidebend_left">
+          <span class="record-label">右侧屈：</span>
+          <input class="record-input" type="text" placeholder="如45度" data-record="neck_sidebend_right">
+        </div>
+        <div class="record-row">
+          <span class="record-label">前屈：</span>
+          <input class="record-input" type="text" placeholder="度数" data-record="neck_flexion">
+          <span class="record-label">后伸：</span>
+          <input class="record-input" type="text" placeholder="度数" data-record="neck_extension">
+        </div>
+        <div class="record-row">
+          <span class="record-label">活动时是否诱发左臂症状：</span>
+          <div class="record-checkbox-group">
+            <label><input type="radio" name="neck_symptom" value="无"> 无</label>
+            <label><input type="radio" name="neck_symptom" value="左旋加重"> 左旋加重</label>
+            <label><input type="radio" name="neck_symptom" value="左侧屈加重"> 左侧屈加重</label>
+            <label><input type="radio" name="neck_symptom" value="后伸加重"> 后伸加重</label>
+            <label><input type="radio" name="neck_symptom" value="前屈加重"> 前屈加重</label>
+          </div>
+        </div>
+        <textarea class="record-textarea" placeholder="其他观察记录..." data-record="neck_observation"></textarea>
+      </div>
+    </div>
+
+    <!-- 评估B：症状诱发测试 -->
+    <div class="action-card highlight">
+      <div class="action-title">B. 症状诱发测试（客户已做） <span class="action-tag time">已完成</span></div>
+      <div class="action-purpose"><strong>目的：</strong>通过客户已有的症状表现，初步判断症状性质。</div>
+      
+      <div class="action-section-title">已观察到的体征：</div>
+      <ul class="action-steps">
+        <li><strong>测试1（手抬过头顶）：</strong>发麻发胀时，左手抬过头顶 → 症状<strong>不减轻</strong>。提示非单纯血管型TOS，更倾向神经受压。</li>
+        <li><strong>测试2（被动支撑）：</strong>用被子/右手托住左手，左手不主动发力 → 症状<strong>有缓解</strong>。提示肌肉主动发力时的张力是加重因素，斜角肌/胸小肌等在收缩时进一步挤压臂丛神经。</li>
+        <li><strong>测试3（全天持续）：</strong>症状全天存在 → 慢性卡压/张力状态，非间歇性。</li>
+      </ul>
+
+      <div class="record-section">
+        <div class="record-title">&#128221; 现场确认</div>
+        <div class="record-row">
+          <span class="record-label">抬手过头顶后症状变化：</span>
+          <div class="record-checkbox-group">
+            <label><input type="radio" name="overhead" value="不变"> 不变</label>
+            <label><input type="radio" name="overhead" value="减轻"> 减轻</label>
+            <label><input type="radio" name="overhead" value="加重"> 加重</label>
+          </div>
+        </div>
+        <div class="record-row">
+          <span class="record-label">被动支撑时症状变化：</span>
+          <div class="record-checkbox-group">
+            <label><input type="radio" name="passive" value="明显缓解"> 明显缓解</label>
+            <label><input type="radio" name="passive" value="部分缓解"> 部分缓解</label>
+            <label><input type="radio" name="passive" value="无变化"> 无变化</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 测试1 Spurling -->
+    <div class="action-card test-card">
+      <div class="action-title">测试①：Spurling 颈椎压颈试验 <span class="action-tag time">约1-2分钟</span><span class="action-tag diff">需辅助</span></div>
+      <div class="action-purpose"><strong>目的：</strong>直接排查颈椎间孔是否有神经根（C6/C7）受到物理挤压。</div>
+      <div class="action-prep"><strong>形象比喻：</strong>「看左上角天花板」+「头顶轻轻向下压」<br>（注意：Anna的方案是右侧患侧，此客户患侧为<strong>左侧</strong>，以下全部改为左侧）</div>
+      
+      <div class="action-section-title">详细步骤：</div>
+      <ul class="action-steps">
+        <li>客户端坐在椅子上，双肩放松，不耸肩。</li>
+        <li>头位偏转：头向<strong>左侧（患侧）</strong>倾斜（左耳朵靠近左肩膀）。</li>
+        <li>在这个基础上，将头微微往后仰（眼睛看向<strong>左上方</strong>天花板的角度）。</li>
+        <li>加压测试（需辅助，切记要柔和！）：你站在客户身后，双手叠放在她的头顶。</li>
+        <li>沿脊柱垂直向下的方向，缓慢、轻轻地施加一点向下按压的力。力量要小、要稳，绝不能暴力猛按。</li>
+        <li>停止按压，让客户头回正。</li>
+      </ul>
+
+      <div class="action-positive"><strong>阳性判断：</strong>在头顶按压的瞬间，左肩膀、大臂，甚至直接串麻到小臂和食指/中指（像被电击了一下）；停止按压或头回正后麻感消失。提示颈椎神经根受压可能性极高。</div>
+      <div class="action-tips"><strong>注意：</strong>切记要柔和！力量要小、要稳。如果客户出现剧烈疼痛，立刻停止。</div>
+
+      <div class="record-section">
+        <div class="record-title">&#128221; 测试结果</div>
+        <div class="record-checkbox-group">
+          <label><input type="radio" name="test1_result" value="阴性"> 阴性（无症状）</label>
+          <label><input type="radio" name="test1_result" value="阳性-左肩麻"> 阳性（左肩/大臂麻）</label>
+          <label><input type="radio" name="test1_result" value="阳性-串到手指"> 阳性（串麻到手指）</label>
+          <label><input type="radio" name="test1_result" value="阳性-疼痛"> 阳性（疼痛为主）</label>
+        </div>
+        <textarea class="record-textarea" style="margin-top:8px;" placeholder="补充记录..." data-record="test1_note"></textarea>
+      </div>
+    </div>
+
+    <!-- 测试2 上肢张力 -->
+    <div class="action-card test-card">
+      <div class="action-title">测试②：上肢张力试验（头右偏+左臂推墙） <span class="action-tag time">约1-2分钟</span><span class="action-tag diff">需辅助</span></div>
+      <div class="action-purpose"><strong>目的：</strong>测试臂丛神经张力。（左侧患侧，方向与Anna方案镜像）</div>
+      
+      <div class="action-section-title">详细步骤：</div>
+      <ul class="action-steps">
+        <li>客户站立或平躺，挺胸沉肩（注意：<strong>左侧肩膀绝对不能耸起来</strong>）。</li>
+        <li>手臂抬起：左臂向左侧水平抬起，与身体成90度（「大」字型左边那一画）。</li>
+        <li>推墙手势（核心）：将左手腕强力向后折（背伸），让掌心朝向侧面墙壁，手指张开且手指尖朝向地面/后方。</li>
+        <li>把左肘关节完全伸直（感觉像用手掌去把左侧的墙壁死死推开）。</li>
+        <li>加上头位（叠加张力）：保持左臂「推墙」姿势绝对不动。</li>
+        <li>将头向<strong>右侧</strong>倾斜（用右耳朵去贴右肩膀，眼睛看前方）—— 头向对侧偏，增加臂丛神经张力。</li>
+        <li>头回正。</li>
+      </ul>
+
+      <div class="action-positive"><strong>阳性判断：</strong>当头向右偏的瞬间，左臂大臂内侧、小臂一直到食指/中指出现明显的电击感、剧烈拉扯麻感；当头回正时，麻感瞬间减轻或消失。</div>
+      <div class="action-tips"><strong>注意：</strong>左侧肩膀绝对不能耸起。推墙姿势保持绝对不动，只有头部在动。</div>
+
+      <div class="record-section">
+        <div class="record-title">&#128221; 测试结果</div>
+        <div class="record-checkbox-group">
+          <label><input type="radio" name="test2_result" value="阴性"> 阴性</label>
+          <label><input type="radio" name="test2_result" value="阳性-拉扯感"> 阳性（拉扯麻感）</label>
+          <label><input type="radio" name="test2_result" value="阳性-电击感"> 阳性（电击感）</label>
+        </div>
+        <textarea class="record-textarea" style="margin-top:8px;" placeholder="麻感具体分布位置（如大臂内侧/小臂/手指）..." data-record="test2_note"></textarea>
+      </div>
+    </div>
+
+    <!-- 测试3 肩胛展开 -->
+    <div class="action-card test-card">
+      <div class="action-title">测试③：肩胛展开+低头触锁骨 <span class="action-tag time">约1-2分钟</span></div>
+      <div class="action-purpose"><strong>目的：</strong>排查肩胛背神经/肩胛下角区域。（左侧患侧版本）</div>
+      
+      <div class="action-section-title">详细步骤：</div>
+      <ul class="action-steps">
+        <li>客户坐姿，挺直腰背。</li>
+        <li>左臂前伸内收：左臂向正前方平举（与胸同高）。</li>
+        <li>把左臂横向拉向<strong>右侧</strong>胸前（像用右手扣住左臂做肩膀后侧拉伸的动作）。</li>
+        <li>把<strong>左侧</strong>肩胛骨彻底向外、向前拉开（远离脊柱）。</li>
+        <li>头位配合：保持手臂抱在胸前的拉伸姿势。</li>
+        <li>将头转斜向<strong>右前方</strong>，并低头（用下巴去贴<strong>右侧</strong>的锁骨或右胸口）。</li>
+        <li>头回正，手臂放下。</li>
+      </ul>
+
+      <div class="action-positive"><strong>阳性判断：</strong>在低头贴右锁骨的瞬间，<strong>左侧</strong>肩胛骨内侧缘（靠近脊柱那一条缝）或最下方的肩胛下角，出现明显的「一阵一阵拉扯麻」或刺痛感。</div>
+
+      <div class="record-section">
+        <div class="record-title">&#128221; 测试结果</div>
+        <div class="record-checkbox-group">
+          <label><input type="radio" name="test3_result" value="阴性"> 阴性</label>
+          <label><input type="radio" name="test3_result" value="阳性-肩胛内侧"> 阳性（肩胛内侧缘麻）</label>
+          <label><input type="radio" name="test3_result" value="阳性-肩胛下角"> 阳性（肩胛下角刺痛）</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 测试4 Adson -->
+    <div class="action-card test-card">
+      <div class="action-title">测试④：Adson试验改进（排查斜角肌间隙） <span class="action-tag time">约10-15秒</span><span class="action-tag diff">需辅助</span></div>
+      <div class="action-purpose"><strong>目的：</strong>排查斜角肌间隙是否卡压臂丛神经。（左侧患侧版本）</div>
+      
+      <div class="action-section-title">详细步骤：</div>
+      <ul class="action-steps">
+        <li>客户左臂自然下垂放在身体两侧。</li>
+        <li>深吸一口气，然后憋住气。</li>
+        <li>同时将头转向<strong>左侧（患侧）</strong>，并微微抬起下巴向后仰。</li>
+        <li>观察约10-15秒。</li>
+      </ul>
+
+      <div class="action-positive"><strong>阳性判断：</strong>看左肩膀到手臂是否开始出现酸麻感，或你摸客户左手腕脉搏是否变弱。</div>
+      <div class="action-tips">同时观察症状和脉搏变化。憋气时间不要太长，10-15秒即可。</div>
+
+      <div class="record-section">
+        <div class="record-title">&#128221; 测试结果</div>
+        <div class="record-checkbox-group">
+          <label><input type="radio" name="test4_result" value="阴性"> 阴性</label>
+          <label><input type="radio" name="test4_result" value="阳性-手臂麻"> 阳性（手臂酸麻）</label>
+          <label><input type="radio" name="test4_result" value="阳性-脉搏减弱"> 阳性（脉搏减弱）</label>
+          <label><input type="radio" name="test4_result" value="阳性-两者均有"> 阳性（麻+脉搏弱）</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 测试5 投降姿势 -->
+    <div class="action-card test-card">
+      <div class="action-title">测试⑤：投降姿势（排查胸小肌卡压） <span class="action-tag time">保持30秒</span></div>
+      <div class="action-purpose"><strong>目的：</strong>排查胸小肌是否卡压臂丛神经下干。（左侧患侧版本）</div>
+      
+      <div class="action-section-title">详细步骤：</div>
+      <ul class="action-steps">
+        <li>客户左臂向侧上方抬起，做投降姿势（大臂与地面平行，肘关节弯曲90度，掌心朝前）。</li>
+        <li>把左手臂缓缓向后拉（把胸挺出来、打开前胸），保持这个姿势30秒。</li>
+        <li>观察期间客户的症状。</li>
+      </ul>
+
+      <div class="action-positive"><strong>阳性判断：</strong>看左侧锁骨下方（胸前）是否有剧烈紧绷感，同时左臂/手指是否开始发麻。</div>
+
+      <div class="record-section">
+        <div class="record-title">&#128221; 测试结果</div>
+        <div class="record-checkbox-group">
+          <label><input type="radio" name="test5_result" value="阴性"> 阴性</label>
+          <label><input type="radio" name="test5_result" value="阳性-紧绷"> 阳性（胸前紧绷）</label>
+          <label><input type="radio" name="test5_result" value="阳性-手指麻"> 阳性（手指发麻）</label>
+          <label><input type="radio" name="test5_result" value="阳性-两者均有"> 阳性（紧绷+麻）</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 测试6 颈椎分离牵引 -->
+    <div class="action-card test-card">
+      <div class="action-title">测试⑥：颈椎分离牵引试验 <span class="action-tag time">维持10-15秒</span><span class="action-tag diff">需辅助</span></div>
+      <div class="action-purpose"><strong>目的：</strong>判断是压迫型还是张力型，<strong>决定松解重点方向</strong>。这是最关键的鉴别测试。</div>
+      
+      <div class="action-section-title">详细步骤：</div>
+      <ul class="action-steps">
+        <li>客户坐姿，双肩放松。</li>
+        <li>你站在客户身侧或身后，双手托住客户的两侧下颌角和后脑勺底部。</li>
+        <li>沿脊柱垂直向上的方向，缓慢、轻轻地施加一点向上的牵引力（把头部轻轻往上提）。</li>
+        <li>维持10-15秒，询问客户症状变化。</li>
+        <li>缓慢放下。</li>
+      </ul>
+
+      <div class="action-positive"><strong>阳性判断与分型：</strong><br>• 症状<strong>减轻</strong> → <strong>压迫型</strong>（颈椎间孔挤压），松解重点在颈椎和近端（斜角肌、颈后肌群）<br>• 症状<strong>不减</strong> → <strong>张力型</strong>（神经被远端卡住拉扯），松解重点在手臂远端（旋前圆肌、前臂伸肌群、手掌）<br>• 结合客户已有体征（被动支撑有缓解），预测可能为<strong>压迫型为主</strong>，需实际测试确认</div>
+
+      <div class="record-section">
+        <div class="record-title">&#128221; 测试结果（关键！）</div>
+        <div class="record-checkbox-group">
+          <label><input type="radio" name="test6_result" value="减轻-压迫型"> 症状减轻 → 压迫型</label>
+          <label><input type="radio" name="test6_result" value="不减-张力型"> 症状不减 → 张力型</label>
+          <label><input type="radio" name="test6_result" value="部分减轻"> 部分减轻 → 混合型</label>
+        </div>
+        <textarea class="record-textarea" style="margin-top:8px;" placeholder="症状变化详细描述..." data-record="test6_note"></textarea>
+      </div>
+    </div>
+
+    <!-- 测试7 Tinel -->
+    <div class="action-card test-card">
+      <div class="action-title">测试⑦：Tinel叩击试验（腕部+肘部） <span class="action-tag time">约1分钟</span><span class="action-tag diff">需辅助</span></div>
+      <div class="action-purpose"><strong>目的：</strong>排除双重卡压（腕管或肘管）。左侧患侧版本。</div>
+      
+      <div class="action-section-title">详细步骤：</div>
+      <ul class="action-steps">
+        <li>腕部测试：客户左臂伸直掌心朝上，你用食指或中指轻叩客户左手腕掌侧正中（腕横韧带处，掌根部）。</li>
+        <li>肘部测试：你用食指或中指轻叩左肘内侧（肘管处，肘关节内侧骨突后方）。</li>
+        <li>每处叩击3-5下。</li>
+      </ul>
+
+      <div class="action-positive"><strong>阳性判断：</strong>叩击瞬间出现手指（食指/中指/小指）触电感或刺麻感，提示该处有神经卡压。</div>
+
+      <div class="record-section">
+        <div class="record-title">&#128221; 测试结果</div>
+        <div class="record-row">
+          <span class="record-label">腕部叩击：</span>
+          <div class="record-checkbox-group">
+            <label><input type="radio" name="test7_wrist" value="阴性"> 阴性</label>
+            <label><input type="radio" name="test7_wrist" value="阳性-食中指"> 阳性（食指/中指麻）</label>
+            <label><input type="radio" name="test7_wrist" value="阳性-小指"> 阳性（小指麻）</label>
+          </div>
+        </div>
+        <div class="record-row">
+          <span class="record-label">肘部叩击：</span>
+          <div class="record-checkbox-group">
+            <label><input type="radio" name="test7_elbow" value="阴性"> 阴性</label>
+            <label><input type="radio" name="test7_elbow" value="阳性-食中指"> 阳性（食指/中指麻）</label>
+            <label><input type="radio" name="test7_elbow" value="阳性-小指"> 阳性（小指麻）</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 评估C：左右肌力对比 -->
+    <div class="action-card highlight">
+      <div class="action-title">C. 左右胳膊肌力对比评估 <span class="action-tag time">约5分钟</span></div>
+      <div class="action-purpose"><strong>目的：</strong>量化左右上肢肌力差异，判断是否有神经损伤导致的肌肉无力。</div>
+      
+      <div class="action-section-title">测试动作（0-5级评分）：</div>
+      <ul class="action-steps">
+        <li><strong>肩外展（三角肌中束，腋神经C5-C6）：</strong>坐姿，双臂向两侧平举至肩高，你向下按压抵抗，对比左右力量。0=无收缩，1=微缩无动，2=可动无抗阻，3=可抗部分阻力，4=可抗较大阻力但弱于健侧，5=正常。</li>
+        <li><strong>屈肘（肱二头肌，肌皮神经C5-C6）：</strong>坐姿屈肘90度，你握住其前臂向远端拉，客户抵抗，对比左右。</li>
+        <li><strong>伸肘（肱三头肌，桡神经C7-C8）：</strong>坐姿屈肘90度，客户用力伸直，你抵抗，对比左右。</li>
+        <li><strong>伸腕（桡神经C6-C7）：</strong>客户握拳向上翘手腕，你向下按压抵抗，对比左右。</li>
+        <li><strong>握力（正中神经+尺神经C7-C8-T1）：</strong>客户用力握你的两根手指，对比左右握力。</li>
+        <li><strong>手指外展（尺神经C8-T1）：</strong>客户五指张开，你尝试合拢，对比左右。</li>
+        <li><strong>肩胛前推（前锯肌，胸长神经C5-C7）：</strong>客户面向墙做推墙动作，你观察肩胛骨是否翼状翘起，对比左右控制力。</li>
+      </ul>
+
+      <div class="action-tips"><strong>重点关注：</strong>如果左侧某项明显弱于右侧（相差≥1级），提示对应神经根可能受累。如握力弱→C7-C8，手指外展弱→C8-T1（臂丛下干），肩外展弱→C5-C6（臂丛上干）。</div>
+
+      <div class="record-section">
+        <div class="record-title">&#128221; 肌力评估记录（0-5级）</div>
+        <div class="record-row">
+          <span class="record-label">肩外展：</span>
+          <span style="font-size:12px;color:var(--text-muted)">左</span>
+          <div class="record-scale" data-scale="shoulder_left">
+            <button onclick="setScale(this,0)">0</button><button onclick="setScale(this,1)">1</button><button onclick="setScale(this,2)">2</button><button onclick="setScale(this,3)">3</button><button onclick="setScale(this,4)">4</button><button onclick="setScale(this,5)">5</button>
+          </div>
+          <span style="font-size:12px;color:var(--text-muted);margin-left:8px">右</span>
+          <div class="record-scale" data-scale="shoulder_right">
+            <button onclick="setScale(this,0)">0</button><button onclick="setScale(this,1)">1</button><button onclick="setScale(this,2)">2</button><button onclick="setScale(this,3)">3</button><button onclick="setScale(this,4)">4</button><button onclick="setScale(this,5)">5</button>
+          </div>
+        </div>
+        <div class="record-row">
+          <span class="record-label">屈肘：</span>
+          <span style="font-size:12px;color:var(--text-muted)">左</span>
+          <div class="record-scale" data-scale="bicep_left">
+            <button onclick="setScale(this,0)">0</button><button onclick="setScale(this,1)">1</button><button onclick="setScale(this,2)">2</button><button onclick="setScale(this,3)">3</button><button onclick="setScale(this,4)">4</button><button onclick="setScale(this,5)">5</button>
+          </div>
+          <span style="font-size:12px;color:var(--text-muted);margin-left:8px">右</span>
+          <div class="record-scale" data-scale="bicep_right">
+            <button onclick="setScale(this,0)">0</button><button onclick="setScale(this,1)">1</button><button onclick="setScale(this,2)">2</button><button onclick="setScale(this,3)">3</button><button onclick="setScale(this,4)">4</button><button onclick="setScale(this,5)">5</button>
+          </div>
+        </div>
+        <div class="record-row">
+          <span class="record-label">伸腕：</span>
+          <span style="font-size:12px;color:var(--text-muted)">左</span>
+          <div class="record-scale" data-scale="wrist_left">
+            <button onclick="setScale(this,0)">0</button><button onclick="setScale(this,1)">1</button><button onclick="setScale(this,2)">2</button><button onclick="setScale(this,3)">3</button><button onclick="setScale(this,4)">4</button><button onclick="setScale(this,5)">5</button>
+          </div>
+          <span style="font-size:12px;color:var(--text-muted);margin-left:8px">右</span>
+          <div class="record-scale" data-scale="wrist_right">
+            <button onclick="setScale(this,0)">0</button><button onclick="setScale(this,1)">1</button><button onclick="setScale(this,2)">2</button><button onclick="setScale(this,3)">3</button><button onclick="setScale(this,4)">4</button><button onclick="setScale(this,5)">5</button>
+          </div>
+        </div>
+        <div class="record-row">
+          <span class="record-label">握力：</span>
+          <span style="font-size:12px;color:var(--text-muted)">左</span>
+          <div class="record-scale" data-scale="grip_left">
+            <button onclick="setScale(this,0)">0</button><button onclick="setScale(this,1)">1</button><button onclick="setScale(this,2)">2</button><button onclick="setScale(this,3)">3</button><button onclick="setScale(this,4)">4</button><button onclick="setScale(this,5)">5</button>
+          </div>
+          <span style="font-size:12px;color:var(--text-muted);margin-left:8px">右</span>
+          <div class="record-scale" data-scale="grip_right">
+            <button onclick="setScale(this,0)">0</button><button onclick="setScale(this,1)">1</button><button onclick="setScale(this,2)">2</button><button onclick="setScale(this,3)">3</button><button onclick="setScale(this,4)">4</button><button onclick="setScale(this,5)">5</button>
+          </div>
+        </div>
+        <div class="record-row">
+          <span class="record-label">手指外展：</span>
+          <span style="font-size:12px;color:var(--text-muted)">左</span>
+          <div class="record-scale" data-scale="finger_left">
+            <button onclick="setScale(this,0)">0</button><button onclick="setScale(this,1)">1</button><button onclick="setScale(this,2)">2</button><button onclick="setScale(this,3)">3</button><button onclick="setScale(this,4)">4</button><button onclick="setScale(this,5)">5</button>
+          </div>
+          <span style="font-size:12px;color:var(--text-muted);margin-left:8px">右</span>
+          <div class="record-scale" data-scale="finger_right">
+            <button onclick="setScale(this,0)">0</button><button onclick="setScale(this,1)">1</button><button onclick="setScale(this,2)">2</button><button onclick="setScale(this,3)">3</button><button onclick="setScale(this,4)">4</button><button onclick="setScale(this,5)">5</button>
+          </div>
+        </div>
+        <div class="record-row">
+          <span class="record-label">肩胛前推：</span>
+          <span style="font-size:12px;color:var(--text-muted)">左</span>
+          <div class="record-scale" data-scale="serratus_left">
+            <button onclick="setScale(this,0)">0</button><button onclick="setScale(this,1)">1</button><button onclick="setScale(this,2)">2</button><button onclick="setScale(this,3)">3</button><button onclick="setScale(this,4)">4</button><button onclick="setScale(this,5)">5</button>
+          </div>
+          <span style="font-size:12px;color:var(--text-muted);margin-left:8px">右</span>
+          <div class="record-scale" data-scale="serratus_right">
+            <button onclick="setScale(this,0)">0</button><button onclick="setScale(this,1)">1</button><button onclick="setScale(this,2)">2</button><button onclick="setScale(this,3)">3</button><button onclick="setScale(this,4)">4</button><button onclick="setScale(this,5)">5</button>
+          </div>
+        </div>
+        <textarea class="record-textarea" style="margin-top:8px;" placeholder="肩胛翼状翘起观察、其他肌力异常描述..." data-record="strength_note"></textarea>
+      </div>
+    </div>
+
+    <!-- 评估D：肌肉张力触诊 -->
+    <div class="action-card highlight">
+      <div class="action-title">D. 肌肉张力触诊评估 <span class="action-tag time">约2分钟</span></div>
+      <div class="action-purpose"><strong>目的：</strong>触诊关键肌肉紧张度，0=松弛，5=中等，10=极紧。</div>
+      
+      <div class="action-section-title">触诊部位：</div>
+      <ul class="action-steps">
+        <li><strong>枕下肌群：</strong>后脑勺正中向下摸到骨头边缘，越过边缘两侧的深坑。</li>
+        <li><strong>胸锁乳突肌：</strong>转头时脖子前外侧暴起的粗绳状肌肉。</li>
+        <li><strong>斜角肌（左/右对比）：</strong>锁骨上方的凹陷处向深处摸，能拨到条索状结构。对比左右紧张度。</li>
+        <li><strong>斜方肌上束（左/右对比）：</strong>脖子和肩膀交界处最厚的肌肉。对比左右。</li>
+        <li><strong>胸小肌：</strong>锁骨外侧下方凹窝处向深处按压。</li>
+        <li><strong>肩胛提肌：</strong>肩胛骨内上角处。</li>
+      </ul>
+
+      <div class="record-section">
+        <div class="record-title">&#128221; 张力评分（0-10）</div>
+        <div class="record-row">
+          <span class="record-label">斜角肌 左：</span>
+          <input class="record-input" type="number" min="0" max="10" placeholder="0-10" data-record="tone_scalene_left">
+          <span class="record-label">右：</span>
+          <input class="record-input" type="number" min="0" max="10" placeholder="0-10" data-record="tone_scalene_right">
+        </div>
+        <div class="record-row">
+          <span class="record-label">斜方肌上束 左：</span>
+          <input class="record-input" type="number" min="0" max="10" placeholder="0-10" data-record="tone_trap_left">
+          <span class="record-label">右：</span>
+          <input class="record-input" type="number" min="0" max="10" placeholder="0-10" data-record="tone_trap_right">
+        </div>
+        <div class="record-row">
+          <span class="record-label">胸小肌：</span>
+          <input class="record-input" type="number" min="0" max="10" placeholder="0-10" data-record="tone_pec_minor">
+          <span class="record-label">枕下肌群：</span>
+          <input class="record-input" type="number" min="0" max="10" placeholder="0-10" data-record="tone_suboccipital">
+        </div>
+      </div>
+    </div>
+
+    <!-- 评估总结 -->
+    <div class="action-card highlight">
+      <div class="action-title">E. 评估总结与方案调整 <span class="action-tag time">课后填写</span></div>
+      <div class="record-section">
+        <div class="record-title">&#128221; 评估总结（回家后查阅重点）</div>
+        <div class="record-row">
+          <span class="record-label">主要卡压位置判断：</span>
+          <div class="record-checkbox-group">
+            <label><input type="checkbox" name="compression_site" value="颈椎间孔"> 颈椎间孔</label>
+            <label><input type="checkbox" name="compression_site" value="斜角肌间隙"> 斜角肌间隙</label>
+            <label><input type="checkbox" name="compression_site" value="胸小肌下"> 胸小肌下</label>
+            <label><input type="checkbox" name="compression_site" value="旋前圆肌"> 旋前圆肌</label>
+            <label><input type="checkbox" name="compression_site" value="腕管"> 腕管</label>
+            <label><input type="checkbox" name="compression_site" value="肘管"> 肘管</label>
+          </div>
+        </div>
+        <div class="record-row">
+          <span class="record-label">类型判断：</span>
+          <div class="record-checkbox-group">
+            <label><input type="radio" name="type" value="压迫型"> 压迫型</label>
+            <label><input type="radio" name="type" value="张力型"> 张力型</label>
+            <label><input type="radio" name="type" value="混合型"> 混合型</label>
+          </div>
+        </div>
+        <textarea class="record-textarea" style="margin-top:8px;" placeholder="综合分析、后续课程方向建议..." data-record="assessment_summary"></textarea>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== 模块二：松解 ========== -->
+<div class="module">
+  <div class="module-header" onclick="toggleModule(this)">
+    <div class="module-icon release">&#128134;</div>
+    <div class="module-title">
+      <h2>第二部分：松解（约25分钟）</h2>
+      <div class="module-meta">11个部位：斜角肌→胸小肌→胸大肌→斜方肌→颈后→手臂→后背→前锯肌→三角肌→膈肌→肩胛</div>
+    </div>
+    <span class="module-arrow">&#9660;</span>
+  </div>
+  <div class="module-body">
+
+    <!-- 松解1：斜角肌 -->
+    <div class="action-card release-card">
+      <div class="action-title">松解①：斜角肌（手法松解） <span class="action-tag time">每侧2-3分钟</span><span class="action-tag diff">教练操作</span></div>
+      <div class="action-focus"><strong>解剖焦点：</strong>斜角肌（前、中、后）附着于颈椎横突和第一/二肋骨，臂丛神经正好从前、中斜角肌间隙穿过。左侧斜角肌紧张会直接卡压臂丛神经上干和中干，是上肢发麻的常见近端卡压点。</div>
+      
+      <div class="action-section-title">手法实操（定点滑压法）：</div>
+      <ul class="action-steps">
+        <li>客户坐姿，头部正立面对前方，保持颈椎中立位。切忌歪着脖子硬拉。</li>
+        <li>你站在客户身后或身侧，用右手食指和中指指腹，沿客户<strong>左侧</strong>锁骨上缘缓慢探入锁骨缝。</li>
+        <li>找到紧张条索状的斜角肌附着点（能拨到像琴弦一样的条索，按压时可能向手臂放射酸麻胀感）。</li>
+        <li>指腹施加<strong>向下、向第一肋骨方向</strong>的沉重压力，持续下压拖拽，配合客户缓慢的深长腹式呼吸（让肌肉随着胸廓的下降自然拉长）。</li>
+        <li>沿锁骨上缘左右移动指腹，覆盖前、中、后斜角肌。重点处理左侧（患侧）。</li>
+        <li>维持按压每个痛点15-20秒，配合深呼气，感受肌肉逐渐松软。</li>
+      </ul>
+      <div class="action-tips"><strong>注意：</strong>力度适中，严禁暴力扣按。手指沿锁骨上缘探入，不要深入到锁骨后方。如果按压时左臂发麻加重，立刻减轻力度。锁骨缝区域神经血管密集，动作必须轻柔。<strong>如果Adson测试阳性，此处是松解重点。</strong></div>
+    </div>
+
+    <!-- 松解2：胸小肌 -->
+    <div class="action-card release-card">
+      <div class="action-title">松解②：胸小肌（手法松解） <span class="action-tag time">约2分钟</span><span class="action-tag diff">教练操作</span></div>
+      <div class="action-focus"><strong>解剖焦点：</strong>胸小肌附着于第3-5肋骨和肩胛骨喙突，臂丛神经下干从其下方穿过。胸小肌紧张缩短会把肩胛骨向前下方拉（圆肩），同时卡压臂丛神经下干，导致手臂内侧和手指发麻。</div>
+      
+      <div class="action-section-title">手法实操（筋膜球定点按压）：</div>
+      <ul class="action-steps">
+        <li>客户靠墙站立或仰卧。</li>
+        <li>找到胸小肌位置：用手摸到左侧锁骨最外侧，稍微向下一两寸（靠近肩膀前方的凹窝处）。刻意做含胸动作时，用两根手指往凹窝深处用力按压，感到一阵直达肩背的强烈酸痛处即为胸小肌。</li>
+        <li><strong>方式一（靠墙筋膜球）：</strong>将筋膜球/网球放在左侧锁骨下方胸小肌位置，客户身体靠墙压住球，缓慢上下左右移动寻找压痛点。找到最痛点后维持按压20-30秒，配合深呼气放松。</li>
+        <li><strong>方式二（仰卧手法）：</strong>客户仰卧，你用拇指或指腹在喙突下方（胸小肌附着点）做缓慢深层按压，力度由浅入深，维持30秒。</li>
+        <li>左侧（患侧）重点处理，右侧也做一遍保持平衡。</li>
+      </ul>
+      <div class="action-tips"><strong>注意：</strong>如果投降姿势测试阳性，此处是松解重点。按压时可能出现向手臂放射的酸麻感，这是正常的神经反应，但如果麻感剧烈，减轻力度。</div>
+    </div>
+
+    <!-- 松解3：胸大肌 -->
+    <div class="action-card release-card">
+      <div class="action-title">松解③：胸大肌（门框拉伸） <span class="action-tag time">每侧30秒×4次</span></div>
+      <div class="action-focus"><strong>解剖焦点：</strong>胸大肌覆盖整个前胸浅层，紧张缩短导致圆肩驼背，脖子被迫前伸。前胸缩短会引发手臂发麻，让后背肌肉长期被拉长而酸痛。</div>
+      
+      <div class="action-section-title">门框杠杆法：</div>
+      <ul class="action-steps">
+        <li>找一个门框，客户站立面对门框。</li>
+        <li>左臂（患侧）手肘弯曲90度，小臂贴在门框侧面，肘部与肩同高（或略高于肩，针对胸大肌不同纤维束）。</li>
+        <li>双脚一前一后站立（左脚在前），身体保持笔直。</li>
+        <li>利用自身重力，身体缓慢向前倾斜，直到感觉左侧胸前肌肉有温和的拉伸感。</li>
+        <li>保持15-30秒，配合深呼吸。</li>
+        <li>回到起始位，重复4次。换右侧同样操作。</li>
+      </ul>
+      <div class="action-tips"><strong>注意：</strong>这个动作完全不需要颈椎参与，是最安全的底座解锁法。拉伸感应该是温和的，不是撕裂感。可以调整手臂高度：肘部高→拉伸胸大肌锁骨部（上部）；肘部与肩平→拉伸胸骨部（中部）；肘部低→拉伸肋骨部（下部）。</div>
+    </div>
+
+    <!-- 松解4：斜方肌 -->
+    <div class="action-card release-card">
+      <div class="action-title">松解④：斜方肌上束与肩胛提肌 <span class="action-tag time">约2分钟</span></div>
+      <div class="action-focus"><strong>解剖焦点：</strong>上斜方肌是脖子和肩膀交界处最厚的肌肉，肩胛提肌藏在它下面，连到肩胛骨内上角。左侧紧张会导致肩膀沉重、颈肩交界处剧痛、肩胛骨内上角酸痛无力。</div>
+      
+      <div class="action-section-title">筋膜球深压法：</div>
+      <ul class="action-steps">
+        <li>找一个网球或硬质筋膜球。</li>
+        <li>客户靠墙站立，将球压在左侧肩颈交界处（上斜方肌最痛点）。</li>
+        <li>身体施加压力，保持脖子不动，持续按压该点1-2分钟，直到酸痛感逐渐消散。</li>
+        <li>将球向下移动到左侧肩胛骨内上角（肩胛提肌附着点），同样持续按压1分钟。</li>
+        <li>配合深呼吸，呼气时加深压力。</li>
+        <li>换右侧同样操作。</li>
+      </ul>
+      <div class="action-tips"><strong>注意：</strong>抛弃极度侧屈脖子的拉伸法，筋膜球定点深压更安全有效。痛点保持呼吸放松，不要咬牙硬忍。左右两侧都要处理。</div>
+    </div>
+
+    <!-- 松解5：颈部后侧 -->
+    <div class="action-card release-card">
+      <div class="action-title">松解⑤：颈部后侧肌肉群（枕下肌群+夹肌+半棘肌） <span class="action-tag time">约3分钟</span><span class="action-tag diff">教练操作</span></div>
+      <div class="action-focus"><strong>解剖焦点：</strong>枕下肌群（后脑勺正中下方深坑内）紧张会导致头晕发懵、后脑勺连着头皮发紧。夹肌群与半棘肌（颈椎棘突两侧的条索状硬块）紧张导致深层颈痛，疼痛顺着脖子窜到头顶。</div>
+      
+      <div class="action-section-title">手法实操：</div>
+      <ul class="action-steps">
+        <li><strong>枕下肌群（眼-颈反射法）：</strong>客户仰卧平躺，后脑勺凹陷处垫一本硬书（包上毛巾），保持头部绝对静止。闭上眼睛，让眼球缓慢向上下左右四个极限方向转动，配合深呼吸。利用动眼神经与枕下肌群的绑定反射，通过转动眼球隔空让这块肌肉放松。约1-2分钟。</li>
+        <li><strong>夹肌群与半棘肌（静态微抗阻）：</strong>客户平躺，颈部保持中立。双手十指交叉托住后脑勺，头部向后（向床垫方向）发力，双手同时向前发力抵抗。头部保持不产生任何位移，持续静力对抗6-10秒，放松。重复3-5次。通过神经自体抑制机制让深层痉挛肌肉放松。</li>
+        <li><strong>指腹梳理：</strong>客户仰卧，你用双手拇指指腹从枕骨下缘开始，沿颈椎两侧缓慢向下梳理至C7区域，重复5-8次，力度由浅入深。</li>
+      </ul>
+      <div class="action-tips"><strong>注意：</strong>绝对不能大力揉捏或大角度扭脖子。枕下肌群区域神经血管密集，手法必须极其轻柔。静态微抗阻时头部保持不产生任何位移。</div>
+    </div>
+
+    <!-- 松解6：手臂肌肉 -->
+    <div class="action-card release-card">
+      <div class="action-title">松解⑥：手臂肌肉（肱三头肌→肱二头肌→旋前圆肌→前臂伸肌群→手掌） <span class="action-tag time">约5分钟</span><span class="action-tag diff">教练操作</span></div>
+      <div class="action-focus"><strong>解剖焦点：</strong>手臂远端肌肉链紧张会反向牵拉臂丛神经。如果颈椎分离牵引测试结果为"张力型"，此处是松解重点。所有操作均针对左臂（患侧）。</div>
+      
+      <div class="action-section-title">从近到远，5步松解：</div>
+      <ul class="action-steps">
+        <li><strong>肱三头肌长头与外侧头（大臂后侧，约1分钟）：</strong>客户仰卧或侧卧，左臂屈肘抬高。你一手握住她左手腕，另一手用掌根或指腹，从肘关节上方沿肱三头肌肌腹，向肩胛骨下角方向做深层推剥。在压住肌腹高张力点时，被动屈伸客户的肘关节，做PNF动态拉伸。肱三头肌长头紧张会直接将肩胛骨向上/向外拉扯。</li>
+        <li><strong>肱二头肌与喙肱肌剥离（大臂前侧，约1分钟）：</strong>客户仰卧，左臂外展外旋，掌心朝上。你用拇指沿肱二头肌内侧沟（肱二头肌与肱三头肌交界处）进行由下而上的纵向梳理，松解臂丛神经下行的通道。在喙突下方的喙肱肌附着点，用指腹轻揉剥离。大臂前侧紧张会把肩膀拉向前扣。</li>
+        <li><strong>旋前圆肌与屈肌群（前臂内侧，约1.5分钟，解决手指发麻关键）：</strong>客户仰卧，肘关节微屈，手掌朝上。找到肘窝下方内侧2-3公分处的旋前圆肌肌腹（压痛感明显）。Pin & Stretch技术：用拇指垂直固定扣压住高张力点，同时辅助客户做手腕背伸+前臂外旋（掌心向外转），顺势拉长被扣住的肌肉。重复10-12次。正中神经正好从旋前圆肌两个头之间穿过。</li>
+        <li><strong>肱桡肌与伸肌群（前臂外侧，约1分钟，解决鼠标手与肩峰酸胀）：</strong>客户屈肘，前臂放在桌面上。用双指或筋膜刀/刮痧板，沿肱桡肌（前臂外侧最厚实的一块肌肉）向手腕方向做长线段梳理。找准肘关节外侧（外上髁下方）的结节，做垂直于肌纤维方向的横向弹拨。伸肌群张力向上传导至肩峰。</li>
+        <li><strong>手掌与大鱼际（约0.5分钟）：</strong>双手握住客户的左手，用双手拇指对大鱼际肌腹进行由中心向四周的掌压与剥离。在虎口区域（第一骨间背侧肌），用食指和拇指作钳形捏揉，释放末梢神经张力。</li>
+      </ul>
+      <div class="action-tips"><strong>注意：</strong>如果颈椎分离牵引测试为"张力型"，手臂远端松解（③④⑤步）是重点，特别是旋前圆肌——这是解决手指发麻的关键。Pin & Stretch时注意控制力度，先扣住再做拉伸动作。</div>
+    </div>
+
+    <!-- 松解7：后背 -->
+    <div class="action-card release-card">
+      <div class="action-title">松解⑦：后背（菱形肌+斜方肌中下束+肩胛骨内侧） <span class="action-tag time">约2分钟</span></div>
+      <div class="action-focus"><strong>解剖焦点：</strong>后背肩胛骨之间的菱形肌和斜方肌中下束，在圆肩驼背时被长期拉长而酸痛。肩胛骨内侧与脊柱之间是常见的扳机点区域。</div>
+      
+      <div class="action-section-title">泡沫轴+筋膜球组合：</div>
+      <ul class="action-steps">
+        <li><strong>方式一（泡沫轴）：</strong>客户仰卧，泡沫轴横放在肩胛骨区域下方。双手抱头，上下滚动，从肩胛骨上缘滚到中下背部。重点松解肩胛骨内侧压痛点，维持20-30秒。</li>
+        <li><strong>方式二（筋膜球靠墙）：</strong>靠墙站立，筋膜球放在左侧肩胛骨内侧与脊柱之间的菱形肌区域。身体靠墙压住球，上下左右缓慢移动寻找痛点。找到紧张点后维持按压20-30秒，配合深呼气放松。</li>
+        <li>左右两侧都要覆盖，左侧（患侧）肩胛下角区域重点处理。</li>
+      </ul>
+      <div class="action-tips"><strong>注意：</strong>泡沫轴滚的是肩胛骨之间的区域，严禁滚到腰椎。筋膜球靠墙比俯卧更容易控制力度。如果肩胛展开测试阳性，重点处理左侧肩胛内侧缘和肩胛下角。</div>
+    </div>
+
+    <!-- 松解8：前锯肌 -->
+    <div class="action-card release-card">
+      <div class="action-title">松解⑧：前锯肌松解 <span class="action-tag time">约1.5分钟</span><span class="action-tag diff">教练操作</span></div>
+      <div class="action-focus"><strong>解剖焦点：</strong>前锯肌附着于肩胛骨内侧缘（深面），负责将肩胛骨贴紧胸壁。如果前锯肌无力或粘连，肩胛骨会翼状翘起，改变肩肱节律，导致肩峰撞击和手臂代偿发力。松解粘连后才能更好地激活。</div>
+      
+      <div class="action-section-title">手法实操：</div>
+      <ul class="action-steps">
+        <li>客户侧卧，左侧朝上，左臂自然放在身前。</li>
+        <li>你站在客户面前，用手指沿左侧肩胛骨内侧缘（腋窝后方胸壁侧面），缓慢深层按压寻找粘连和压痛点。</li>
+        <li>找到紧张点后，用指腹沿肋骨走向做横向弹拨松解，每个点维持20-30秒。</li>
+        <li>配合客户呼吸，呼气时加深力度。</li>
+        <li>同时可处理腋窝侧面的前锯肌肌腹（此处也容易粘连紧张）。</li>
+      </ul>
+      <div class="action-tips"><strong>注意：</strong>侧卧位更容易触及前锯肌。力度由浅入深，不要暴力按压。腋窝区域神经血管较多，手法轻柔。</div>
+    </div>
+
+    <!-- 松解9：三角肌 -->
+    <div class="action-card release-card">
+      <div class="action-title">松解⑨：三角肌松解（泡沫轴侧躺） <span class="action-tag time">每侧2-3分钟</span></div>
+      <div class="action-focus"><strong>解剖焦点：</strong>三角肌包裹肩关节，前束紧张会导致肩膀前扣，中束紧张影响肩外展活动度。松解三角肌可以改善肩关节活动范围，减少代偿。</div>
+      
+      <div class="action-section-title">泡沫轴侧躺松解：</div>
+      <ul class="action-steps">
+        <li>客户侧躺，左侧朝下，大臂贴紧身体，泡沫轴压在大臂外侧（三角肌中束区域）。</li>
+        <li>上下滚动，从肩膀外侧滚到肘关节附近。</li>
+        <li>遇到疼痛点可静止按压20-30秒，或前后转动身体重点松解不同区域（前束/中束/后束）。</li>
+        <li>完成后换右侧。每侧2-3分钟。</li>
+      </ul>
+      <div class="action-tips"><strong>注意：</strong>滚动范围在大臂外侧，严禁压到肩关节腔或肘关节。疼痛点保持呼吸放松，不要咬牙硬忍。如果手臂太重疼痛剧烈，可用另一只手撑地减轻压力。</div>
+    </div>
+
+    <!-- 松解10：膈肌 -->
+    <div class="action-card release-card">
+      <div class="action-title">松解⑩：膈肌松解（呼吸激活） <span class="action-tag time">约2分钟</span></div>
+      <div class="action-focus"><strong>解剖焦点：</strong>膈肌是主要呼吸肌，紧张时呼吸模式变为胸式呼吸（用斜角肌和胸锁乳突肌提肋呼吸），进一步加重斜角肌对臂丛神经的卡压。激活膈肌能从根源上减少斜角肌的代偿发力。</div>
+      
+      <div class="action-section-title">仰卧手控胸腹沉气慢呼吸：</div>
+      <ul class="action-steps">
+        <li>客户平躺仰卧，屈膝踩实地面。</li>
+        <li>左手放肚脐上方（感受腹部起伏），右手放胸骨表面（感受胸部是否在动）。</li>
+        <li>鼻子慢速吸气4秒：<strong>右手胸骨保持静止，左手腹部自然隆起</strong>（膈肌下降顶起腹部）。</li>
+        <li>微张嘴6秒慢速均匀吐气：右手前胸保持低位，左手腹部下沉。</li>
+        <li>气流吐尽后屏息2秒。</li>
+        <li>重复8-10个循环。</li>
+      </ul>
+      <div class="action-tips"><strong>注意：</strong>必须是腹式呼吸（膈肌呼吸），吸气时让肚子像吹气球一样自然鼓起来，胸腔和肩膀全程保持完全静止不动。通过拉长呼气和屏息，温和下调交感神经张力，缓解心慌胸闷。<strong>这一步直接减少斜角肌的代偿发力，是治疗臂丛神经卡压的根因之一。</strong></div>
+    </div>
+
+    <!-- 松解11：肩胛按摩 -->
+    <div class="action-card release-card">
+      <div class="action-title">松解⑪：肩胛按摩（肩胛骨内侧缘+冈下肌+大小圆肌） <span class="action-tag time">约2分钟</span><span class="action-tag diff">教练操作</span></div>
+      <div class="action-focus"><strong>解剖焦点：</strong>肩胛骨背面有冈上肌、冈下肌、大小圆肌。这些肩袖肌群紧张会导致肩颈痛连带肩膀里面痛，胳膊抬举受限。肩胛骨内侧缘是菱形肌和前锯肌的共同附着区域。</div>
+      
+      <div class="action-section-title">手法实操：</div>
+      <ul class="action-steps">
+        <li>客户俯卧或侧卧，你坐在客户身侧。</li>
+        <li>先用掌根沿左侧肩胛骨内侧缘缓慢推按，从上角到下角，力度由浅入深，放松浅层筋膜。</li>
+        <li>反手摸到左侧肩胛骨背面（肩胛冈下方平坦区域=冈下肌；外侧边缘=大小圆肌），用拇指或筋膜球定点按压寻找扳机点。</li>
+        <li>找到酸痛结节后，用网球压在结节上，用身体重量定点持续按压20-30秒。同时缓慢做手臂的内外旋微小动作，让肌肉在按压下产生滑动松解。</li>
+        <li>沿肩胛骨内侧缘、脊柱两侧深层按压松解，重点处理菱形肌、肩胛提肌附着点。</li>
+        <li>配合客户呼吸节奏，呼气时加深力度。</li>
+      </ul>
+      <div class="action-tips"><strong>注意：</strong>力度由浅入深，配合呼吸节奏。冈下肌区域按压时可能向手臂放射酸胀感，属正常反应。如果客户手臂发麻加重，减轻力度。</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== 模块三：锻炼 ========== -->
+<div class="module">
+  <div class="module-header" onclick="toggleModule(this)">
+    <div class="module-icon exercise">&#128170;</div>
+    <div class="module-title">
+      <h2>第三部分：锻炼（约20分钟）</h2>
+      <div class="module-meta">7个动作：神经滑动+呼吸+前锯肌+背部+肩肱节律</div>
+    </div>
+    <span class="module-arrow">&#9660;</span>
+  </div>
+  <div class="module-body">
+
+    <!-- 锻炼1：正中神经动态滑动 -->
+    <div class="action-card exercise-card">
+      <div class="action-title">动作1：正中神经动态滑动 <span class="action-tag time">15次×2组，组间30秒</span><span class="action-tag diff">中等</span></div>
+      <div class="action-purpose"><strong>目的：</strong>食指/中指发麻是正中神经分布区，直接松动神经恢复滑动性，减少神经在卡压点处的摩擦和粘连。</div>
+      <div class="action-prep"><strong>准备姿势：</strong>客户站立或坐姿，左臂向侧方平举至肩高，肘伸直。</div>
+      
+      <div class="action-section-title">详细步骤：</div>
+      <ul class="action-steps">
+        <li><strong>起始位（放松位）：</strong>左手腕背伸（手掌向前推），手指张开。同时头向<strong>左侧</strong>倾斜（左耳贴左肩）——神经松弛。</li>
+        <li><strong>滑动（拉伸位）：</strong>左手腕屈曲（手掌向下弯），手指自然弯曲。同时头向<strong>右侧</strong>倾斜（右耳贴右肩）——神经被拉长。</li>
+        <li>再回到起始位。一收一放为1次，动作要流畅连贯，像「滑」而不是「拉」。</li>
+        <li>15次×2组，组间休息30秒。</li>
+      </ul>
+      <div class="action-tips"><strong>注意：</strong>全程不能出现剧烈电击感，有轻微拉扯感正常，如果出现明显串麻，减小幅度。头和手是「此起彼伏」的关系：手腕伸+头同侧（左）=放松；手腕屈+头对侧（右）=拉伸。</div>
+    </div>
+
+    <!-- 锻炼2：侧向靠墙呼吸 -->
+    <div class="action-card exercise-card">
+      <div class="action-title">动作2：侧向靠墙呼吸 <span class="action-tag time">10次呼吸×3组</span><span class="action-tag diff">简单</span></div>
+      <div class="action-purpose"><strong>目的：</strong>侧躺靠墙呼吸训练，激活膈肌的同时打开胸廓侧面，减少斜角肌代偿。侧卧位可以帮助感知单侧肋骨的扩张，特别是患侧（左侧）胸廓的呼吸活动。</div>
+      <div class="action-prep"><strong>准备姿势：</strong>客户左侧靠墙侧躺（左侧朝上），双膝微屈，背贴墙。左手放松放在肋骨侧面感受起伏。</div>
+      
+      <div class="action-section-title">详细步骤：</div>
+      <ul class="action-steps">
+        <li>左侧朝上侧卧，背部和臀部贴墙，双膝微屈。</li>
+        <li>左手放在左侧肋骨侧面（感受肋骨扩张），右手放在腹部。</li>
+        <li>鼻子缓慢吸气4秒：感受左侧肋骨向外侧（向墙的方向）扩张打开，同时腹部隆起。胸腔和肩膀保持静止。</li>
+        <li>微张嘴缓慢呼气6秒：感受左侧肋骨回落，腹部下沉。</li>
+        <li>呼气末尾屏息2秒。</li>
+        <li>10次呼吸为一组，做3组。组间休息30秒。</li>
+      </ul>
+      <div class="action-tips"><strong>注意：</strong>全程肩膀和上胸保持静止，只有下肋和腹部在动。吸气时想象左侧肋骨像手风琴一样向墙的方向打开。如果感觉不到肋骨扩张，可以轻轻用左手按压肋骨引导。<strong>这一步持续激活膈肌，从根源上减少斜角肌的代偿呼吸。</strong></div>
+    </div>
+
+    <!-- 锻炼3：推墙俯卧撑前锯肌激活 -->
+    <div class="action-card exercise-card">
+      <div class="action-title">动作3：推墙俯卧撑前锯肌激活 <span class="action-tag time">15次×2组</span><span class="action-tag diff">中等</span></div>
+      <div class="action-purpose"><strong>目的：</strong>前锯肌是肩胛贴壁的关键，激活前锯肌将肩胛骨向前包裹，防止翼状肩胛和肩肱节律紊乱。</div>
+      <div class="action-prep"><strong>准备姿势：</strong>客户面向墙壁站立，双脚离墙约一臂距离，双手撑墙与肩同宽，身体保持一条直线。</div>
+      
+      <div class="action-section-title">详细步骤：</div>
+      <ul class="action-steps">
+        <li>手臂伸直时，肩胛骨主动向前推（背部微微拱起），感受<strong>腋下侧面</strong>的发力感——这是前锯肌在工作。</li>
+        <li>曲肘时，身体靠近墙面，肩胛骨自然后缩。</li>
+        <li>慢推慢回，推起时重点感受前锯肌将肩胛向前包裹的感觉。</li>
+        <li>15次×2组。</li>
+      </ul>
+      <div class="action-tips"><strong>注意：</strong>全程保持身体直线，不能塌腰或撅屁股。重点感受腋下侧面发力，不是手臂或胸口发力。如果斜方肌代偿（耸肩），减小推墙力度。如果肌力测试中左侧肩胛前推弱于右侧，此动作是重点训练。</div>
+    </div>
+
+    <!-- 锻炼4：弹力带直臂后拉 -->
+    <div class="action-card exercise-card">
+      <div class="action-title">动作4：弹力带直臂后拉 <span class="action-tag time">15次×2组</span><span class="action-tag diff">中等</span></div>
+      <div class="action-purpose"><strong>目的：</strong>中下斜方肌+菱形肌强化，肩胛后缩下沉，对抗圆肩驼背导致的肩胛前引。</div>
+      <div class="action-prep"><strong>准备姿势：</strong>客户坐姿或站姿，双手握弹力带两端，手臂向前伸直与肩同高。</div>
+      
+      <div class="action-section-title">详细步骤：</div>
+      <ul class="action-steps">
+        <li>双手握弹力带直臂向后拉，打开前胸。</li>
+        <li>拉到最后时，重点感受肩胛骨向<strong>内下方</strong>夹紧（不是耸肩）。</li>
+        <li>缓慢回到起始位，保持弹力带张力不松。</li>
+        <li>拉到最后停顿1秒，强化肩胛后缩感。</li>
+        <li>15次×2组。</li>
+      </ul>
+      <div class="action-tips"><strong>注意：</strong>全程直臂，不弯肘，用背部力量带动。肩膀远离耳朵（沉肩），严禁耸肩。如果左侧无力感明显，可以先用较轻弹力带，重点感受左侧肩胛后缩。</div>
+    </div>
+
+    <!-- 锻炼5：双手上抬上举 -->
+    <div class="action-card exercise-card">
+      <div class="action-title">动作5：双手上抬上举 <span class="action-tag time">12次×2组</span><span class="action-tag diff">简单</span></div>
+      <div class="action-purpose"><strong>目的：</strong>肩胛活动度，打开肩胛上旋，恢复肩肱节律。</div>
+      <div class="action-prep"><strong>准备姿势：</strong>客户站立或坐姿，双臂自然下垂。</div>
+      
+      <div class="action-section-title">详细步骤：</div>
+      <ul class="action-steps">
+        <li>双手从身体两侧缓慢向上抬起，经侧平举到头顶上方完全上举。</li>
+        <li>上举到最高点时，感受肩胛骨向上旋转，腋下打开。</li>
+        <li>缓慢下放回到起始位。</li>
+        <li>12次×2组。</li>
+      </ul>
+      <div class="action-tips"><strong>注意：</strong>全程保持沉肩，肩膀远离耳朵。上举时手臂在身体两侧的平面上，不要向前偏。如果左肩峰有挤压感或左臂发麻加重，缩小上举幅度。<strong>注意观察：如果抬手过头顶时症状加重（与之前"不减轻"的体征对比），记录下来作为后续方案调整依据。</strong></div>
+    </div>
+
+    <!-- 锻炼6：俯卧Y字抬臂 -->
+    <div class="action-card exercise-card">
+      <div class="action-title">动作6：俯卧Y字抬臂 <span class="action-tag time">12次×2组</span><span class="action-tag diff">中等</span></div>
+      <div class="action-purpose"><strong>目的：</strong>下斜方肌激活，拉动肩胛下沉，对抗上斜方肌过度激活导致的耸肩。</div>
+      <div class="action-prep"><strong>准备姿势：</strong>客户俯卧在瑜伽垫上，面部朝下，双臂向头顶上方斜向打开呈Y字型，拇指朝上。</div>
+      
+      <div class="action-section-title">详细步骤：</div>
+      <ul class="action-steps">
+        <li>双臂保持Y字型（比肩宽更宽，打开角度大一些以避免肩峰撞击），拇指朝上。</li>
+        <li>手臂抬离地面约5-10厘米，感受肩胛骨向下沉、向内收。</li>
+        <li>在最高点保持1-2秒，缓慢下放。</li>
+        <li>12次×2组。</li>
+      </ul>
+      <div class="action-tips"><strong>注意：</strong>双手要打开一些（比肩宽明显宽），角度太小会肩峰撞击。抬臂时严禁仰头，保持面部朝下。抬起幅度不需要大，重点是肩胛下沉感，不是手臂高度。如果左臂无力无法抬起，可以先只做右臂，再尝试双臂。</div>
+    </div>
+
+    <!-- 锻炼7：呼吸训练+枕下肌群按摩 -->
+    <div class="action-card exercise-card">
+      <div class="action-title">动作7：呼吸训练+枕下肌群按摩（收尾） <span class="action-tag time">约3分钟</span><span class="action-tag diff">简单</span></div>
+      <div class="action-purpose"><strong>目的：</strong>以呼吸训练和枕下肌群放松结束课程，降低交感神经张力，缓解颈部深层紧张，巩固松解效果。</div>
+      
+      <div class="action-section-title">详细步骤：</div>
+      <ul class="action-steps">
+        <li><strong>呼吸训练（平躺慢吐气沉胸，2分钟）：</strong>客户平躺仰卧屈膝踩实。必须是腹式呼吸（膈肌呼吸）：吸气4秒让肚子自然鼓起，胸腔和肩膀全程保持完全静止不动。微张嘴呼气6秒，气流吐尽后屏息2秒。通过拉长呼气和屏息，温和下调交感神经张力，缓解心慌胸闷。重复8-10个循环。</li>
+        <li><strong>枕下肌群按摩（眼-颈反射法，1分钟）：</strong>保持仰卧位，后脑勺凹陷处垫一本硬书（包上毛巾），保持头部绝对静止。闭上眼睛，让眼球缓慢向上下左右四个极限方向转动，配合深呼吸。利用动眼神经与枕下肌群的绑定反射，通过转动眼球隔空让枕下肌群放松。</li>
+      </ul>
+      <div class="action-tips"><strong>注意：</strong>呼吸训练时胸腔和肩膀绝对不动，只有腹部在起伏。枕下肌群按摩时头部保持绝对静止，只有眼球在动。<strong>这两个收尾动作可以从根源上降低斜角肌和胸锁乳突肌的张力，是预防症状复发的关键。</strong></div>
+    </div>
+
+    <!-- 课后记录 -->
+    <div class="action-card highlight">
+      <div class="action-title">课后总结记录 <span class="action-tag time">课后填写</span></div>
+      <div class="record-section">
+        <div class="record-title">&#128221; 课程反馈与后续计划（回家后查阅）</div>
+        <div class="record-row">
+          <span class="record-label">松解后症状变化：</span>
+          <div class="record-checkbox-group">
+            <label><input type="radio" name="post_release" value="明显缓解"> 明显缓解</label>
+            <label><input type="radio" name="post_release" value="部分缓解"> 部分缓解</label>
+            <label><input type="radio" name="post_release" value="无变化"> 无变化</label>
+            <label><input type="radio" name="post_release" value="加重"> 加重</label>
+          </div>
+        </div>
+        <div class="record-row">
+          <span class="record-label">锻炼后症状变化：</span>
+          <div class="record-checkbox-group">
+            <label><input type="radio" name="post_exercise" value="明显缓解"> 明显缓解</label>
+            <label><input type="radio" name="post_exercise" value="部分缓解"> 部分缓解</label>
+            <label><input type="radio" name="post_exercise" value="无变化"> 无变化</label>
+            <label><input type="radio" name="post_exercise" value="加重"> 加重</label>
+          </div>
+        </div>
+        <div class="record-row">
+          <span class="record-label">哪个松解部位效果最明显：</span>
+          <input class="record-input" type="text" placeholder="如斜角肌/胸小肌/旋前圆肌..." data-record="best_release">
+        </div>
+        <div class="record-row">
+          <span class="record-label">哪个锻炼动作最难/最痛：</span>
+          <input class="record-input" type="text" placeholder="如俯卧Y字/弹力带后拉..." data-record="hardest_exercise">
+        </div>
+        <textarea class="record-textarea" style="margin-top:8px;" placeholder="下次课程调整方向、客户反馈、注意事项..." data-record="post_lesson_note"></textarea>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Save Bar -->
+<div class="save-bar">
+  <button class="save-btn primary" onclick="saveAllData()">💾 保存评估记录</button>
+  <button class="save-btn secondary" onclick="exportData()">📤 导出数据</button>
+  <button class="save-btn secondary" onclick="loadData()">📥 导入数据</button>
+  <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// Date
+document.getElementById('todayDate').textContent = new Date().toLocaleDateString('zh-CN');
+
+// Toggle Module
+function toggleModule(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.module-arrow');
+  body.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+
+// Scale buttons
+function setScale(btn, val) {
+  const parent = btn.parentElement;
+  parent.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  parent.dataset.value = val;
+}
+
+// Toast
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// Collect all data
+function collectData() {
+  const data = { savedAt: new Date().toISOString() };
+  
+  // Text inputs
+  document.querySelectorAll('[data-record]').forEach(el => {
+    data[el.dataset.record] = el.value;
+  });
+  
+  // Scale values
+  document.querySelectorAll('[data-scale]').forEach(el => {
+    data['scale_' + el.dataset.scale] = el.dataset.value || '';
+  });
+  
+  // Radio buttons
+  document.querySelectorAll('input[type="radio"]:checked').forEach(el => {
+    if (!data[el.name]) data[el.name] = el.value;
+    else if (Array.isArray(data[el.name])) data[el.name].push(el.value);
+    else data[el.name] = [data[el.name], el.value];
+  });
+  
+  // Checkbox groups
+  document.querySelectorAll('input[type="checkbox"]:checked').forEach(el => {
+    if (!data[el.name]) data[el.name] = [];
+    if (Array.isArray(data[el.name])) data[el.name].push(el.value);
+    else data[el.name] = [data[el.name]];
+  });
+  
+  return data;
+}
+
+// Save to localStorage
+function saveAllData() {
+  const data = collectData();
+  localStorage.setItem('left_arm_rehab_assessment', JSON.stringify(data));
+  showToast('评估记录已保存');
+}
+
+// Export data
+function exportData() {
+  const data = collectData();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `左臂康复评估_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('数据已导出');
+}
+
+// Import data
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      loadDataFromObject(data);
+      showToast('数据已导入');
+    } catch(err) {
+      showToast('导入失败');
+    }
+  };
+  reader.readAsText(file);
+}
+
+// Load from localStorage
+function loadData() {
+  const saved = localStorage.getItem('left_arm_rehab_assessment');
+  if (!saved) { showToast('没有已保存的记录'); return; }
+  try {
+    const data = JSON.parse(saved);
+    loadDataFromObject(data);
+    showToast('记录已加载');
+  } catch(e) { showToast('加载失败'); }
+}
+
+// Load data into form
+function loadDataFromObject(data) {
+  // Text inputs
+  document.querySelectorAll('[data-record]').forEach(el => {
+    if (data[el.dataset.record] !== undefined) el.value = data[el.dataset.record];
+  });
+  
+  // Scale values
+  document.querySelectorAll('[data-scale]').forEach(el => {
+    const key = 'scale_' + el.dataset.scale;
+    if (data[key] !== undefined) {
+      el.dataset.value = data[key];
+      el.querySelectorAll('button').forEach(b => {
+        b.classList.toggle('active', b.textContent === data[key]);
+      });
+    }
+  });
+  
+  // Radio buttons
+  document.querySelectorAll('input[type="radio"]').forEach(el => {
+    el.checked = false;
+  });
+  for (const key in data) {
+    if (Array.isArray(data[key])) {
+      // Multiple values for same name (shouldn't happen with radios)
+    } else {
+      const el = document.querySelector(`input[type="radio"][name="${key}"][value="${data[key]}"]`);
+      if (el) el.checked = true;
+    }
+  }
+  
+  // Checkboxes
+  document.querySelectorAll('input[type="checkbox"]').forEach(el => { el.checked = false; });
+  for (const key in data) {
+    if (Array.isArray(data[key])) {
+      data[key].forEach(val => {
+        const el = document.querySelector(`input[type="checkbox"][name="${key}"][value="${val}"]`);
+        if (el) el.checked = true;
+      });
+    }
+  }
+}
+
+// Auto-load on page open
+window.addEventListener('load', function() {
+  const saved = localStorage.getItem('left_arm_rehab_assessment');
+  if (saved) {
+    try { loadDataFromObject(JSON.parse(saved)); } catch(e) {}
+  }
+});
+</script>
+</body>
+</html>
